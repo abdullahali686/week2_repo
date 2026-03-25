@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My CV</title>
+
+<style>
+
+
+body{
+font-family: Arial;
+margin:0;
+background:#3a383b;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:rgba(255, 255, 255, 0.131);
+padding:40px;
+}
+
+/* Header */
+
+.header{
+text-align:center;
+margin: 20px 0;
+padding: 20px   ;
+display: flex;
+flex-direction: column  ;
+gap: 6px;
+
+}
+
+.header h1{
+margin-bottom:5px;
+background-color: rgba(255, 255, 255, 0.214);
+border-radius: 5px;  
+}
+
+.header p{
+  
+color:rgba(255, 255, 255, 0.301);
+background-color: rgb(255, 255, 255);
+border-radius: 5px;
+flex-direction: column;
+display: flex;
+
+}
+
+/* Sections */
+
+.section{
+margin-top:30px;
+}
+
+.section h2{
+border-bottom:2px solid #cfcfcf;
+padding-bottom:5px;
+}
+ 
+/* Skills */
+
+.skills{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.skill {
+background:#ffffff;
+color:rgb(118, 115, 115);
+padding:8px 15px;
+border-radius:6px;
+}
+
+.fotter{
+    text-align:center;
+    margin-top:40px;
+    background-color: rgb(255, 255, 255);
+    border-radius: 8px;
+    color: #333;
+    font-size: 14px;
+    padding: 10px   ;
+}
+
+.fotter p {
+    margin: 0;
+}
+
+@media(max-width:600px){
+
+.container{
+padding:20px;
+}
+
+.header h1{
+font-size: 24px;
+}
+
+.navbar {
+    flex-direction: column;
+    text-align: center;
+}
+
+.navbar nav {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.profile-pic{
+width: 120px;
+height: auto;   
+border-radius: 50%;
+object-fit: cover   ;
+
+border: 3px solid #ff5b5b;
+ align-items: center;
+ gap: 20px;
+}
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.584);
+    padding: 40px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    text-align: left;
+    padding-block-end: 10px;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ff5b5b;
+    flex-shrink: 0;
+}
+
+.header-content {
+    flex: 3;
+}
+
+
+.imageAndName {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 18px;
+    background-color: rgb(71, 69, 69);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 0px 0px 10px 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+
+.navbar nav {
+    display: flex;
+    gap: 20px;
+}
+
+.navbar nav a {
+    color: white;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.navbar nav a:hover {
+    background-color: rgba(223, 105, 87, 0.2);
+}
+.sw{
+background-color: #ff5b5b;
+color: #fff;
+padding: 10px 25px;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+}
+.dark-mode {
+background-color: #000000;
+color: #fff;   
+navbar {
+    background-color: #555;
+    color: #fff; 
+}
+container {
+    background: rgba(255, 255, 255, 0.1);   
+}
+profile-pic {
+    border: 3px solid #ffffff;
+}  
+} 
+</style>
+
+<script>
+function changeTheme() {
+    document.body.classList.toggle('dark-mode');
+}
+</script>
+
+</head>
+
+<body>
+   
+<button onclick="changeTheme()" id="sw">Switch Modev </button>
+      
+<div class="navbar">
+    <h1>My CV</h1>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+    </nav>
+</div>  
+
+
+<div class="container">
+
+
+<div class="header" id="about">
+    <div class="imageAndName">
+        <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
+        <h1>Abdullah Noor</h1>
+    </div>
+<div>
+    <span>Computer Science Student</span>
+    <span>Email: example@gmail.com</span>
+</div>
+</div>
+
+<div class="section" id="education">
+<h2>Education</h2>
+<p
+
+>University of Example - BSc Computer Science (2020-2024)</p>
+<p>High School - Example High (2016-2020)</p>
+</div>
+
+<div class="section" id="skills">
+<h2>Skills</h2>
+
+<div class="skills">
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Git</div>
+</div>
+
+</div>
+
+<div class="section" id="projects">
+<h2>Projects</h2>
+<p>Portfolio Website</p>
+<p>Algorithm Exercises</p>
+</div>
+<div class="fotter">
+<p>&copy; 2024 Abdullah Noor. All rights reserved.</p>
+
+</div>
+
+</body>
+</html>
