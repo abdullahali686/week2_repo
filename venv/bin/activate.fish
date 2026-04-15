@@ -33,11 +33,7 @@ end
 # Unset irrelevant variables.
 deactivate nondestructive
 
-<<<<<<< HEAD
 set -gx VIRTUAL_ENV /home/cybersecurity/Desktop/week05/course-platform/venv
-=======
-set -gx VIRTUAL_ENV /home/cybersecurity/Desktop/training/flask-app/venv
->>>>>>> 2dad4baf4bd4bfd1796725a4c04f549230187566
 
 set -gx _OLD_VIRTUAL_PATH $PATH
 set -gx PATH "$VIRTUAL_ENV/"bin $PATH

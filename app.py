@@ -3,6 +3,25 @@ from flask import Flask, render_template, request, redirect, url_for
 
 app = Flask(__name__)
 
+@app.route("/profile")
+def profile():
+    # This renders templates/profile.html
+    return render_template("profile.html")
+
+@app.route("/courses")
+def courses():
+    # This renders templates/courses.html
+    return render_template("courses.html")
+
+@app.route("/recommendations")
+def recommendations():
+    # This renders templates/recommendations.html
+    return render_template("recommendations.html")
+
+@app.route("/register")
+def register():
+    # This renders templates/register.html
+    return render_template("register.html")
 @app.route("/")
 def home():
     return render_template("login.html")

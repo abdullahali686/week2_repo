@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 #!/home/cybersecurity/Desktop/week05/course-platform/venv/bin/python3
-=======
-#!/home/cybersecurity/Desktop/training/flask-app/venv/bin/python3
->>>>>>> 2dad4baf4bd4bfd1796725a4c04f549230187566
 # -*- coding: utf-8 -*-
 import re
 import sys

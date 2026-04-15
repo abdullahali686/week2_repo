@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <meta charset="UTF-8">
+  <title>Profile</title>
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <nav>
+    <a href="courses.html">Courses</a>
+    <a href="recommendations.html">Recommendations</a>
+    <a href="profile.html">Profile</a>
+  </nav>
+
+  <h1>User Profile</h1>
+
+<div class="container">
+        <h3>Name: John Doe</h3>
+    <p>Email: john@example.com</p>
+
+    <h3>Skills:</h3>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript (learning)</li>
+    </ul>
+  </div>
+  <style>
+  body {
+  font-family: Arial;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  padding: 20px;
+}
+
+nav a {
+  margin-right: 10px;
+}
+
+.card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin: 10px;
+}
+</style>
+</body>
+</html>

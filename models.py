@@ -1,35 +1,50 @@
-from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import MetaData, Table, Column, Integer, String, DateTime, Text, ForeignKey, insert, select
 from datetime import datetime
+from db import engine
 
-db = SQLAlchemy()
+# 1. Setup Engine and Metadata
+# Metadata holds the collection of Table objects and their associated schema
+metadata = MetaData()
 
+# 2. Define Tables (Core Style)
 # ---------------- USER ----------------
-class User(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    username = db.Column(db.String(100), unique=True, nullable=False)
-    email = db.Column(db.String(120), unique=True, nullable=False)
-    password = db.Column(db.String(255), nullable=False)
-    phone = db.Column(db.String(20))
-    age = db.Column(db.Integer)
-    major = db.Column(db.String(100))
-    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+users = Table(
+    'user', metadata,
+    Column('id', Integer, primary_key=True),
+    Column('username', String(100), unique=True, nullable=False),
+    Column('email', String(120), unique=True, nullable=False),
+    Column('password', String(255), nullable=False),
+    Column('phone', String(20)),
+    Column('age', Integer),
+    Column('major', String(100)),
+    Column('created_at', DateTime, default=datetime.utcnow)
+)
 
 # ---------------- SKILL ----------------
-class Skill(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(100), unique=True)
+skills = Table(
+    'skill', metadata,
+    Column('id', Integer, primary_key=True),
+    Column('name', String(100), unique=True)
+)
 
 # ---------------- USER SKILL ----------------
-class UserSkill(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
-    skill_id = db.Column(db.Integer, db.ForeignKey('skill.id'))
-    proficiency = db.Column(db.String(50))
+user_skills = Table(
+    'user_skill', metadata,
+    Column('id', Integer, primary_key=True),
+    Column('user_id', Integer, ForeignKey('user.id')),
+    Column('skill_id', Integer, ForeignKey('skill.id')),
+    Column('proficiency', String(50))
+)
 
 # ---------------- COURSE ----------------
-class Course(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    title = db.Column(db.String(200))
-    description = db.Column(db.Text)
-    instructor = db.Column(db.String(100))
-    skill_requirements = db.Column(db.Text)
+courses = Table(
+    'course', metadata,
+    Column('id', Integer, primary_key=True),
+    Column('title', String(200)),
+    Column('description', Text),
+    Column('instructor', String(100)),
+    Column('skill_requirements', Text)
+)
+
+# 3. Create Tables in the Database
+metadata.create_all(engine)
